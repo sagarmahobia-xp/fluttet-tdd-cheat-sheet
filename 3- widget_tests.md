@@ -1,37 +1,9 @@
 # 🧪 Flutter Widget Tests Guide (`flutter_test`)
 
 Practical guide for writing effective widget tests in Flutter—patterns, mocking, and interaction testing.
+ 
 
----
-
-## I. 🎯 Widget Matchers
-
-Use these with finders in `expect(finder, matcher)`.
-
-| Matcher | Purpose | Example |
-| :--- | :--- | :--- |
-| `findsOneWidget` | Exactly one widget found | `expect(find.text('Hello'), findsOneWidget)` |
-| `findsNothing` | No widgets found | `expect(find.byType(Dialog), findsNothing)` |
-| `findsNWidgets(n)` | Exactly n widgets found | `expect(find.byType(ListTile), findsNWidgets(5))` |
-| `findsWidgets` | One or more widgets found | `expect(find.byType(Image), findsWidgets)` |
-| `matchesGoldenFile(path)` | Golden image testing | `await expectLater(finder, matchesGoldenFile('ref.png'))` |
-
----
-
-## II. 🔎 Finders for Locating Widgets
-
-| Finder                          | Purpose                                  | Example                                         |
-|----------------------------------|------------------------------------------|-------------------------------------------------|
-| `find.byType(Type)`              | Finds widget(s) of a `Type`              | `find.byType(TextField)`                        |
-| `find.byKey(Key)`                | Finds widget(s) by unique `Key`          | `find.byKey(const Key('submitBtn'))`            |
-| `find.text(String)`              | Finds widget(s) showing exact text       | `find.text('Confirm')`                          |
-| `find.byWidget(widget)`          | Finds widget by exact instance           | `find.byWidget(myCustomWidget)`                 |
-| `find.descendant({of, matching})`| Finds widget(s) under another widget     | `find.descendant(of: find.byType(Column), matching: find.text('Name'))` |
-| `find.ancestor({of, matching})`  | Finds widget(s) above another widget     | `find.ancestor(of: find.text('Error'), matching: find.byType(Card))` |
-
----
-
-## III. 🗂️ Mocking and UI State Control
+## I. 🗂️ Mocking and UI State Control
 
 Widget tests often require _mocking_ state or BLoCs/Cubits to control the UI behaviour.
 
@@ -88,7 +60,7 @@ expect(controller.text, equals('new value'));
 
 ---
 
-## IV. 🚦 Common Widget Test Patterns
+## II. 🚦 Common Widget Test Patterns
 
 ### A. Arrangement & Setup
 
@@ -112,7 +84,7 @@ expect(controller.text, equals('new value'));
 
 ---
 
-## V. 🏆 Example: Widget Test with BLoC Mocking
+## III. 🏆 Example: Widget Test with BLoC Mocking
 
 ```dart
 testWidgets('shows loaded data after loading', (tester) async {
@@ -151,7 +123,7 @@ testWidgets('shows loaded data after loading', (tester) async {
 
 ---
 
-## VI. 📝 Widget Test Quick Reference
+## IV. 📝 Widget Test Quick Reference
 
 | Step        | Action                            | Example                               |
 |-------------|-----------------------------------|---------------------------------------|

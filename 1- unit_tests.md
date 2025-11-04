@@ -1,55 +1,11 @@
 # 🧪 Comprehensive Cheat Sheet for Flutter Unit Tests (`test`)
 
-This guide covers essentials and advanced practices for writing pure Dart/Flutter unit tests with the [`test`](https://pub.dev/packages/test) package—assertions, matchers, arrangement, mocking logic, and patterns.
+
+Below sections focus on structure and examples only.
 
 ---
 
-## I. 🎯 Common Matchers for Unit Assertions
-
-Matchers check variable values, error types, and collection contents.
-
-### A. Basic Value Matchers
-
-| Matcher             | Purpose                                        | Example                            |
-|---------------------|------------------------------------------------|------------------------------------|
-| `equals(value)`     | Checks for equality                            | `expect(actual, equals(42))`       |
-| `isA<T>()`          | Checks for type                                | `expect(obj, isA<MyClass>())`      |
-| `isNot(value)`      | Checks value not equal                         | `expect(actual, isNot('error'))`   |
-| `isNull`            | Asserts value is null                          | `expect(actual, isNull)`           |
-| `isNotNull`         | Asserts value is non-null                      | `expect(actual, isNotNull)`        |
-| `isTrue` / `isFalse`| Checks for boolean value                       | `expect(condition, isTrue)`        |
-
-### B. Error and Exception Matchers
-
-| Matcher                 | Purpose                               | Example                                      |
-|-------------------------|---------------------------------------|----------------------------------------------|
-| `throwsException`       | Checks that code throws any exception | `expect(() => throwSome(), throwsException)` |
-| `throwsA(matcher)`      | Checks throws specific error/matcher  | `expect(() => throwSome(), throwsA(isA<MyErr>()))` |
-
-### C. Collection Matchers
-
-| Matcher                | Purpose                                    | Example                                    |
-|------------------------|--------------------------------------------|--------------------------------------------|
-| `contains(value)`      | List/map/iterable contains value           | `expect(items, contains(3))`               |
-| `containsAll([...])`   | Contains all values                        | `expect(items, containsAll([1, 2]))`       |
-| `everyElement(matcher)`| All elements match                         | `expect(items, everyElement(isNonNegative))`|
-| `hasLength(n)`         | Has length                                 | `expect(items, hasLength(3))`              |
-| `isEmpty` / `isNotEmpty`| Is empty/non-empty iterable              | `expect(map, isNotEmpty)`                  |
-
-
-### D. Advanced Matchers
-
-| Matcher                   | Purpose                                 | Example                                     |
-|---------------------------|-----------------------------------------|---------------------------------------------|
-| `predicate(fn)`           | Custom boolean function for match       | `expect(val, predicate((x) => x > 5))`      |
-| `allOf([m, ...])`         | Satisfies all matchers                  | `expect(val, allOf(isA<int>(), greaterThan(0)))` |
-| `anyOf([m, ...])`         | Satisfies any matcher                   | `expect(status, anyOf(isOk, isPending))`    |
-| `greaterThan(n)` / `lessThan(n)` | Greater/Less than             | `expect(num, greaterThan(10))`              |
-| `closeTo(value, delta)`   | Value is close to within delta          | `expect(x, closeTo(3.14, 0.01))`            |
-
----
-
-## II. 🔎 Organizing Unit Tests
+## I. 🔎 Organizing Unit Tests
 
 ### A. Basic Structure
 
@@ -79,7 +35,7 @@ void main() {
 
 ---
 
-## III. 🤖 Mocking Dependencies in Unit Tests
+## II. 🤖 Mocking Dependencies in Unit Tests
 
 Mock objects/services/libraries to isolate the unit under test, using packages like [`mocktail`](https://pub.dev/packages/mocktail) or [`mockito`](https://pub.dev/packages/mockito).
 
@@ -154,7 +110,7 @@ void main() {
 
 ---
 
-## IV. 🚦 Common Unit Test Patterns
+## III. 🚦 Common Unit Test Patterns
 
 ### A. Arrange-Act-Assert (AAA)
 
@@ -194,7 +150,7 @@ test('all users are active', () {
 
 ---
 
-## V. 📝 Unit Test Quick Reference Table
+## IV. 📝 Unit Test Quick Reference Table
 
 | Step     | Purpose                      | Example                                |
 |----------|------------------------------|----------------------------------------|
@@ -206,7 +162,7 @@ test('all users are active', () {
 
 ---
 
-## VI. 🏆 Example: Unit Test with Mocking
+## V. 🏆 Example: Unit Test with Mocking
 
 ```dart
 void main() {
@@ -233,3 +189,10 @@ void main() {
   });
 }
 ```
+
+---
+
+## VI. 📎 Reference
+
+For comprehensive matcher lists and stream matchers, see Appendix 1: `apx-1.md`.
+

@@ -34,11 +34,7 @@ void main() {
 
 ### A. Widget Finders
 
-| Finder                    | Purpose                             | Example                                     |
-|---------------------------|-------------------------------------|---------------------------------------------|
-| `find.byType(Type)`       | Find widgets by type                | `find.byType(TextField)`                    |
-| `find.byKey(Key)`         | Find widget by key                  | `find.byKey(const Key('nextBtn'))`          |
-| `find.text(String)`       | Find widget displaying text         | `find.text('Welcome')`                      |
+Keep this guide focused on workflow examples. For an exhaustive list of finders and composition patterns, see Appendix 2: `apx-2.md`.
 
 ### B. Widget Actions
 
@@ -64,14 +60,7 @@ expect(find.text('Dashboard'), findsOneWidget);
 
 ## III. 🧪 Matchers for Verifying Outcomes
 
-Use standard widget test matchers:
-
-| Matcher             | Purpose                         | Example                                         |
-|---------------------|---------------------------------|-------------------------------------------------|
-| `findsOneWidget`    | One widget found                | `expect(find.text('Logout'), findsOneWidget)`   |
-| `findsNothing`      | No widget found                 | `expect(find.byKey(Key('error')), findsNothing)`|
-| `findsNWidgets(n)`  | n widgets found                 | `expect(find.byType(ItemCard), findsNWidgets(5))`|
-| `findsWidgets`      | >=1 widgets found               | `expect(find.byType(Icon), findsWidgets)`       |
+For widget and value matchers during flows, refer to Appendix 1: `apx-1.md`.
 
 ---
 
